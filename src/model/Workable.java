@@ -1,4 +1,4 @@
-package module;
+package model;
 
 public interface Workable<T>{
     public boolean isSaved();

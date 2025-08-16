@@ -60,11 +60,11 @@ public class Inputter {
     }
 
     public String getEmail(String mess) {
-        return getString(mess, Acceptable.EMAIL_VALID, true);
+        return getString(mess, Acceptable.EMAIL_VALID, false);
     }
 
     public String getCustomerId(String mess) {
-        return getString(mess, Acceptable.CUS_ID_VALID, true);
+        return getString(mess, Acceptable.CUS_ID_VALID, false);
     }
 
     public String getPhone(String mess) {

@@ -1,14 +1,11 @@
 package controller;
 
 import util.Inputter;
-import module.Customer;
-import module.Customers;
-import module.Order;
-import module.Orders;
-import module.SetMenus;
+import model.Customer;
+import model.Order;
 import view.DisplayUser;
 
-public class HandleInput {
+public class HandleInputController {
     public static boolean getInput(int choice, Customers customers, Orders orders, SetMenus menus) {
         Inputter ipt = new Inputter();
 
@@ -38,10 +35,12 @@ public class HandleInput {
 
             // Order cases
             case 6:
-                orders.addNew(new Order(customers, menus, ipt.getCustomerId(DisplayUser.CUSTOMER_ENTER_ID), ipt.getString(DisplayUser.MENU_ENTER_ID)));
+                Order newOrder = new Order(customers, menus, ipt.getCustomerId(DisplayUser.CUSTOMER_ENTER_ID), ipt.getString(DisplayUser.MENU_ENTER_ID));
+                orders.addNew(newOrder);
+                DisplayUser.displayOrder(newOrder, customers, menus);
                 break;
             case 7:
-                DisplayUser.displayOrder(orders, customers, menus);
+                DisplayUser.displayOrder(orders);
                 break;
             case 8:
                 getOrderSearching(customers, orders, menus);
@@ -80,6 +79,6 @@ public class HandleInput {
     public static void getOrderSearching(Customers customers, Orders orders, SetMenus menus){
         Inputter ipt = new Inputter();
         Order target = orders.searchById(ipt.getString(DisplayUser.ORDER_ENTER_ID));
-        if(target != null) DisplayUser.displayOrder(target, customers, menus);
+        DisplayUser.displayOrder(target, customers, menus);
     }
 }

@@ -6,9 +6,9 @@
 package Main;
 
 import controller.MainLoop;
-import module.Customers;
-import module.Orders;
-import module.SetMenus;
+import controller.Customers;
+import controller.Orders;
+import controller.SetMenus;
 
 /**
  *

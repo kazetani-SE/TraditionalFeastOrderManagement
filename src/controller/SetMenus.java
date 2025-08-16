@@ -1,10 +1,12 @@
-package module;
+package controller;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
+import model.SetMenu;
+import model.SetMenu;
 
 public class SetMenus extends ArrayList<SetMenu> implements Serializable{
     private static final long serialVersionUID = 837769L;

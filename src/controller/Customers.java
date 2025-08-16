@@ -1,4 +1,4 @@
-package module;
+package controller;
 
 import java.io.*;
 import java.nio.file.Files;
@@ -7,6 +7,12 @@ import java.util.ArrayList;
 import java.util.List;
 import view.DisplayUser;
 import java.io.Serializable;
+import model.Customer;
+import model.Customer;
+import model.Customer;
+import model.Workable;
+import model.Workable;
+import model.Workable;
 
 public class Customers extends ArrayList<Customer>
                         implements Workable<Customer>, Serializable 
@@ -19,6 +25,7 @@ public class Customers extends ArrayList<Customer>
         isSaved = false;
     }
 
+    @Override
     public boolean isSaved() {
         return isSaved;
     }
@@ -40,7 +47,7 @@ public class Customers extends ArrayList<Customer>
             return;
         }
         
-        DisplayUser.DisplayIdError();
+        DisplayUser.DisplayIdCustomerError();
     }
 
     public int checkExist(String  id){
@@ -95,6 +102,7 @@ public class Customers extends ArrayList<Customer>
             isSaved = true;
         } catch (IOException | ClassNotFoundException e) {
             System.out.println("Error reading file: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 

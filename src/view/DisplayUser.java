@@ -1,12 +1,13 @@
 package view;
 
+import java.text.SimpleDateFormat;
 import java.util.List;
-import module.Customer;
-import module.Customers;
-import module.Order;
-import module.Orders;
-import module.SetMenu;
-import module.SetMenus;
+import model.Customer;
+import controller.Customers;
+import model.Order;
+import controller.Orders;
+import model.SetMenu;
+import controller.SetMenus;
 
 public class DisplayUser {
     public static final String ENTER_CHOICE = "Enter your choice";
@@ -60,11 +61,19 @@ public class DisplayUser {
             System.out.println("Update Successful");
             return;
         }
-        System.out.println("Update failed, please check the information and ty again!");
+        System.out.println("Update failed, please check the information and try again!");
     }
     
-    public static void DisplayIdError(){
+    public static void DisplayIdCustomerError(){
         System.out.println("Id wrong or existed, please check the information and try again!");
+    }
+    
+    public static void DisplayIdOrderError(){
+        System.out.println("Id of customer or menu wrong or does not exist, please check and try again!");
+    }
+    
+    public static void DisplayCustomerDupplicate(){
+        System.out.println("Dupplicate data!");
     }
     
     public static void displaySetMenu(SetMenus menus){
@@ -79,13 +88,50 @@ public class DisplayUser {
     }
     
     public static void displayOrder(Orders orders, Customers customers, SetMenus menus){
+        if(orders.isEmpty()) {
+            System.out.println("No order matched!");
+            return;
+        }
         for (Order o : orders) {
             System.out.printf(o.formatOrder(customers, menus));
         }
     }
     
     public static void displayOrder(Order order, Customers customers, SetMenus menus){
+        if(order == null) {
+            System.out.println("No order matched!");
+            return;
+        }
         System.out.printf(order.formatOrder(customers, menus));
+    }
+    
+    public static void displayOrder(Orders orders) {
+        if (orders == null || orders.isEmpty()) {
+            System.out.println("No orders to display.");
+            return;
+        }
+
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+
+        System.out.println("-----------------------------------------------------------------------------------------");
+        System.out.printf("%-14s| %-12s| %-12s| %-8s| %-12s| %-7s| %-12s%n",
+                "ID", "Event date", "Customer ID", "Set Menu", "Price", "Tables", "Cost");
+        System.out.println("-----------------------------------------------------------------------------------------");
+
+        for (Order order : orders) {
+            double price = order.getTotalCost() / order.getNumOfTables();
+            System.out.printf("%-8s| %-12s| %-12s| %-8s| %,12.0f| %7d| %,12.0f%n",
+                    order.getOrderCode(),
+                    sdf.format(order.getEventDate()),
+                    order.getCustomerId(),
+                    order.getMenuId(),
+                    price,
+                    order.getNumOfTables(),
+                    order.getTotalCost()
+            );
+        }
+
+        System.out.println("-----------------------------------------------------------------------------------------");
     }
     
     private static void printHeaderCustomers() {
@@ -98,6 +144,10 @@ public class DisplayUser {
     }
     
     public static void displayCustomer(List<Customer> list){
+        if(list.isEmpty()) {
+            System.out.println("No one matchs the search criteria!");
+            return;
+        }
         printHeaderCustomers();
         for (Customer c : list) {
             System.out.println(c);
@@ -108,6 +158,10 @@ public class DisplayUser {
     
     
     public static void displayCustomer(Customer customer){
+        if(customer == null) {
+            System.out.println("No one matchs the search criteria!");
+            return;
+        }
         printHeaderCustomers();
         System.out.println(customer);
         System.out.println("--------------------------------------------------------------"

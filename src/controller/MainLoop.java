@@ -6,10 +6,7 @@
 package controller;
 
 import util.Inputter;
-import module.Customers;
-import module.Orders;
-import module.SetMenus;
-import module.Workable;
+import model.Workable;
 import view.DisplayUser;
 
 /**
@@ -26,7 +23,7 @@ public class MainLoop {
     public static void running(Customers c, Orders o, SetMenus m){
         do{
             DisplayUser.displayMenu();
-            goOn = HandleInput.getInput(ipt.isValidChoice(Inputter.NUM_OF_MAX_USER_ACTION, Inputter.NUM_OF_MIN_USER_ACTION, DisplayUser.ENTER_CHOICE), c, o, m);
+            goOn = HandleInputController.getInput(ipt.isValidChoice(Inputter.NUM_OF_MAX_USER_ACTION, Inputter.NUM_OF_MIN_USER_ACTION, DisplayUser.ENTER_CHOICE), c, o, m);
         }while(goOn);
     }
     

@@ -1,4 +1,4 @@
-package module;
+package controller;
 
 import java.io.*;
 import java.nio.file.Files;
@@ -6,6 +6,14 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import view.DisplayUser;
 import java.io.Serializable;
+import model.Order;
+import model.Order;
+import model.Order;
+import model.Order;
+import model.Workable;
+import model.Workable;
+import model.Workable;
+import model.Workable;
 
 @SuppressWarnings("unchecked")
 public class Orders extends ArrayList<Order>
@@ -19,13 +27,16 @@ public class Orders extends ArrayList<Order>
         isSaved = false;
     }
 
+    @Override
     public boolean isSaved() {
         return isSaved;
     }
 
     public boolean isDuplicate(Order x) {
         for (Order o : this) {
-            if (o.getOrderCode().equals(x.getOrderCode())) {
+                if (o.getCustomerId().equals(x.getCustomerId()) &&
+                o.getMenuId().equals(x.getMenuId()) &&
+                o.getEventDate().equals(x.getEventDate())) {
                 return true;
             }
         }
@@ -40,7 +51,7 @@ public class Orders extends ArrayList<Order>
             return;
         }
         
-        DisplayUser.DisplayIdError();
+        DisplayUser.DisplayCustomerDupplicate();
     }
 
     public int checkExist(String  id){

@@ -1,5 +1,7 @@
-package module;
+package model;
 
+import controller.SetMenus;
+import controller.Customers;
 import util.Inputter;
 import java.io.Serializable;
 import java.text.SimpleDateFormat;
@@ -28,7 +30,7 @@ public class Order implements Serializable{
             this.totalCost = menus.get(menuExist).getPrice() * this.numOfTables;
             this.eventDate = ipt.getDate(DisplayUser.ORDER_ENTER_DATE);
         } else {
-            DisplayUser.DisplayIdError();
+            DisplayUser.DisplayIdOrderError();
         }
         
     }
@@ -72,6 +74,10 @@ public class Order implements Serializable{
 
     public void setEventDate(Date eventDate) {
         this.eventDate = eventDate;
+    }
+
+    public double getTotalCost() {
+        return totalCost;
     }
 
     private String generateOrderCode(){

@@ -1,7 +1,8 @@
-package module;
+package model;
 
 import util.Inputter;
 import java.io.Serializable;
+import java.util.Arrays;
 import view.DisplayUser;
 
 public class Customer implements Serializable{
@@ -53,7 +54,24 @@ public class Customer implements Serializable{
 
     @Override
     public String toString() {
+        String formattedName = formatName(name);
         return String.format("%-6s | %-25s | %-11s | %-25s", 
-            id, name, phone, email);
+            id, formattedName, phone, email);
+    }
+    
+    private String formatName(String fullName) {
+        if (fullName == null || fullName.trim().isEmpty()) {
+            return fullName;
+        }
+
+        String[] parts = fullName.trim().split("\\s+");
+        if (parts.length == 1) {
+            return parts[0];
+        }
+
+        String lastName = parts[parts.length - 1]; // Tên
+        String firstAndMiddle = String.join(" ", Arrays.copyOfRange(parts, 0, parts.length - 1)); // Họ + tên đệm
+
+        return String.format("%s, %s", lastName, firstAndMiddle);
     }
 }
